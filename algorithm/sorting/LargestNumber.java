@@ -18,24 +18,18 @@
  *
  * APPROACH:
  *
- * 1. Convert all integers into strings.
- *
- * 2. Sort strings using a custom comparator.
- *
- * 3. Compare (b + a) with (a + b) lexicographically.
- *
- * 4. If (b + a) is greater, b should come before a.
- *
- * 5. Concatenate all sorted strings to form the largest number.
- *
- * 6. Handle the special case where all numbers are zero.
- *
- *
+ * 1. Convert integers into strings.
+ * 2. Sort using a custom comparator:
+ *    Compare (b + a) with (a + b).
+ * 3. Concatenate sorted strings.
+ * 4. Handle the all-zero case. 
+ * 
  * Time: O(n log n * k)
  * Space: O(n * k)
  *
  * n = Number of elements
  * k = Maximum number of digits in an element
+ * 
  */
 
 
@@ -49,25 +43,6 @@ public class LargestNumber {
 
     // ============================================================
     // APPROACH: CUSTOM COMPARATOR + GREEDY
-    //
-    // 1. Convert the integer array into a string array.
-    //
-    // 2. Use a custom comparator to decide the ordering.
-    //
-    // 3. For two strings a and b, compare:
-    //
-    //    a + b
-    //    b + a
-    //
-    // 4. If a + b is lexicographically greater,
-    //    a should come before b.
-    //
-    // 5. Otherwise, b should come before a.
-    //
-    // 6. Concatenate all sorted strings.
-    //
-    // 7. If the first element is "0", return "0".
-    //
     // Time: O(n log n * k)
     // Space: O(n * k)
     // ============================================================
@@ -132,34 +107,20 @@ public class LargestNumber {
 
 
 
-    // ============================================================
-    // MAIN METHOD
-    //
-    // Create an integer array and test Largest Number.
-    // ============================================================
-
-
     public static void main(String[] args) {
-
-        // Create input array
 
         int[] nums = {3, 30, 34, 5, 9};
 
 
-        // Find largest number
 
         String result = largestNumber(nums);
 
-
-        // Print result
 
         System.out.println("LARGEST NUMBER");
 
         System.out.println(result);
 
-
-        // Complexity
-
+        
         System.out.println();
 
         System.out.println("Time Complexity: O(n log n * k)");
