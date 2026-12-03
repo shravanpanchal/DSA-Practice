@@ -31,6 +31,13 @@ class ListNode {
 
         this.value = value;
     }
+    public static void printList(ListNode node) {
+        while (node != null) {
+            System.out.print(node.value + " -> ");
+            node = node.next;
+        }
+        System.out.println("null");
+    }
 }
 
 
@@ -113,13 +120,7 @@ public class ReverseLinkedList {
         
         ListNode curr = head;
         
-        while (curr != null) {
-
-            System.out.print(curr.value + " -> ");
-
-            curr = curr.next;
-        
-        }
+        ListNode.printList(curr);
         
         System.out.println("null");
 
@@ -132,12 +133,7 @@ public class ReverseLinkedList {
 
         System.out.println("\nREVERSED LINKED LIST");
 
-        while (head != null) {
-
-            System.out.print(head.value + " -> ");
-
-            head = head.next;
-        }
+        ListNode.printList(head);
 
         System.out.println("null");
 
