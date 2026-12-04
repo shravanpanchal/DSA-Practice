@@ -83,7 +83,9 @@ public class AddTwoNumbers {
         // Test 3: Single zeros (0 + 0 = 0)
         ListNode l5 = buildList(new int[] {0});
         ListNode l6 = buildList(new int[] {0});
-        System.out.print("Test 3 (Zeros): ");
+        System.out.print("Test 3 (Zeros):	 ");
         ListNode.printList(addTwoNums(l5, l6)); // 0
+        
+        System.out.println("Time: O(max(m, n)) | Space: O(max(m, n))");
     }
 }
