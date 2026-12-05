@@ -62,7 +62,7 @@ public class FlattenBinaryTreeToLinkedList {
     public static void flattenRecursiveReversePreorder(
         TreeNode root) {
 
-        // Stores the previously processed node
+        // Stores previously processed node
 
         TreeNode[] prev = new TreeNode[1];
 
@@ -73,34 +73,19 @@ public class FlattenBinaryTreeToLinkedList {
     private static void flatten(
         TreeNode root, TreeNode[] prev) {
 
-        // Base case
-
         if (root == null) {
             return;
         }
 
-
-        // Process right subtree first
-
         flatten(root.right, prev);
-
-
-        // Process left subtree
 
         flatten(root.left, prev);
 
-
-        // Remove left connection
+        // Connect current node
 
         root.left = null;
 
-
-        // Connect current node to previously processed node
-
         root.right = prev[0];
-
-
-        // Update previous node
 
         prev[0] = root;
     }
@@ -126,33 +111,22 @@ public class FlattenBinaryTreeToLinkedList {
 
     public static void flattenStack(TreeNode root) {
 
-        // Handle empty tree
-
         if (root == null) {
             return;
         }
 
-
-        // Initialize stack and push root
-
         Stack<TreeNode> st = new Stack<>();
 
         st.push(root);
-
-
-        // Tracks previously processed node
 
         TreeNode prev = null;
 
 
         while (!st.isEmpty()) {
 
-            // Get next node in preorder
-
             TreeNode curr = st.pop();
 
-
-            // Connect previous node to current node
+            // Connect previous node
 
             if (prev != null) {
 
@@ -160,7 +134,6 @@ public class FlattenBinaryTreeToLinkedList {
 
                 prev.right = curr;
             }
-
 
             // Push right first so left is processed first
 
@@ -172,14 +145,11 @@ public class FlattenBinaryTreeToLinkedList {
                 st.push(curr.left);
             }
 
-
-            // Update previous node
-
             prev = curr;
         }
 
 
-        // Terminate the flattened linked list
+        // Terminate flattened list
 
         prev.left = null;
 
@@ -207,17 +177,11 @@ public class FlattenBinaryTreeToLinkedList {
 
     public static void flattenMorrisTraversal(TreeNode root) {
 
-        // Start from root
-
         TreeNode curr = root;
-
 
         while (curr != null) {
 
-            // Process only if left subtree exists
-
             if (curr.left != null) {
-
 
                 // Find rightmost node of left subtree
 
@@ -227,27 +191,89 @@ public class FlattenBinaryTreeToLinkedList {
                     prev = prev.right;
                 }
 
-
-                // Attach original right subtree to rightmost node
+                // Attach original right subtree
 
                 prev.right = curr.right;
-
 
                 // Move left subtree to right
 
                 curr.right = curr.left;
 
-
-                // Remove left connection
-
                 curr.left = null;
             }
 
-
-            // Move to next node in flattened order
-
             curr = curr.right;
         }
+    }
+
+
+
+    // ============================================================
+    // APPROACH 4: RECURSION (PREORDER WITH TAIL)
+    //
+    // 1. Store original left and right subtrees.
+    // 2. Recursively flatten both subtrees.
+    // 3. Connect root to flattened left subtree.
+    // 4. Connect left tail to flattened right subtree.
+    // 5. Return the final tail of current subtree.
+    //
+    // Traversal: Root -> Left -> Right
+    //
+    // Time: O(n) | Space: O(h)
+    // ============================================================
+
+
+    public static TreeNode flattenPreorderWithTail(TreeNode root) {
+
+        if (root == null) {
+            return null;
+        }
+
+
+        // Save original subtrees
+
+        TreeNode left = root.left;
+
+        TreeNode right = root.right;
+
+
+        // Flatten both subtrees and get their tails
+
+        TreeNode leftTail = flattenPreorderWithTail(left);
+
+        TreeNode rightTail = flattenPreorderWithTail(right);
+
+
+        // Connect flattened left subtree
+
+        if (left != null) {
+
+            root.right = left;
+
+            root.left = null;
+
+            // Connect left tail to right subtree
+
+            leftTail.right = right;
+        }
+
+
+        // Ensure left pointer is null
+
+        root.left = null;
+
+
+        // Return final tail
+
+        if (rightTail != null) {
+            return rightTail;
+        }
+
+        if (leftTail != null) {
+            return leftTail;
+        }
+
+        return root;
     }
 
 
@@ -272,14 +298,15 @@ public class FlattenBinaryTreeToLinkedList {
         original.right.right = new TreeNode(6);
 
 
-        // Create separate copies because each approach
-        // modifies the original tree structure
+        // Create separate copies
 
         TreeNode recursiveRoot = TreeNode.copyTree(original);
 
         TreeNode stackRoot = TreeNode.copyTree(original);
 
         TreeNode morrisRoot = TreeNode.copyTree(original);
+
+        TreeNode tailRoot = TreeNode.copyTree(original);
 
 
         // Print original tree
@@ -293,7 +320,7 @@ public class FlattenBinaryTreeToLinkedList {
         System.out.println("\n");
 
 
-        // Approach 1: Recursion
+        // Approach 1: Recursion (Reverse Preorder)
 
         System.out.println("APPROACH 1: RECURSION (REVERSE PREORDER)");
 
@@ -332,7 +359,20 @@ public class FlattenBinaryTreeToLinkedList {
         System.out.println("Space Complexity: O(1)\n");
 
 
-        // Verify all approaches produce the same tree
+        // Approach 4: Preorder with Tail
+
+        System.out.println("APPROACH 4: RECURSION (PREORDER WITH TAIL)");
+
+        flattenPreorderWithTail(tailRoot);
+
+        TreeNode.printFlattenedList(tailRoot);
+
+        System.out.println("Time Complexity: O(n)");
+
+        System.out.println("Space Complexity: O(h)\n");
+
+
+        // Verify all approaches
 
         System.out.println("VERIFICATION");
 
@@ -344,6 +384,11 @@ public class FlattenBinaryTreeToLinkedList {
         System.out.println(
             "Stack and Morris: " +
             TreeNode.areEqual(stackRoot, morrisRoot)
+        );
+
+        System.out.println(
+            "Morris and Preorder with Tail: " +
+            TreeNode.areEqual(morrisRoot, tailRoot)
         );
 
     }
