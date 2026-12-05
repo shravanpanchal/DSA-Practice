@@ -37,6 +37,8 @@
 
 package lists;
 
+import java.util.Stack;
+
 
 public class FlattenBinaryTreeToLinkedList {
 
@@ -101,21 +103,115 @@ public class FlattenBinaryTreeToLinkedList {
     }
 
 
+    /*
+     * APPROACH 2: ITERATION (STACK)
+     *
+     * Traversal:
+     * Root -> Left -> Right
+     *
+     * Steps:
+     * 1. Push root into the stack.
+     * 2. Pop the current node.
+     * 3. Connect the previous node to current.
+     * 4. Push right child first.
+     * 5. Push left child second.
+     * 6. Update prev to current.
+     * 7. Set the last node's left and right to null.
+     *
+     * Time:
+     * O(N)
+     *
+     * Space:
+     * O(N)
+     *
+     * Stack stores nodes during traversal.
+     */
+
+    public static void flattenStack(TreeNode root) {
+
+        // Handle empty tree
+
+        if (root == null) {
+            return;
+        }
+
+
+        // Initialize stack and previous node
+
+        Stack<TreeNode> st = new Stack<>();
+
+        st.push(root);
+
+        TreeNode prev = null;
+
+
+        while (!st.isEmpty()) {
+
+            // Process current node
+
+            TreeNode curr = st.pop();
+
+
+            // Connect previous node
+
+            if (prev != null) {
+
+                prev.left = null;
+
+                prev.right = curr;
+            }
+
+
+            // Push right before left
+
+            if (curr.right != null) {
+                st.push(curr.right);
+            }
+
+            if (curr.left != null) {
+                st.push(curr.left);
+            }
+
+
+            // Update previous node
+
+            prev = curr;
+        }
+
+
+        // Terminate flattened list
+
+        prev.left = null;
+
+        prev.right = null;
+    }
+
+
+    /*
+     * MAIN METHOD
+     */
 
     public static void main(String[] args) {
 
 
-        // Create binary tree
+        // Create original binary tree
 
-        TreeNode root = new TreeNode(1);
+        TreeNode original = new TreeNode(1);
 
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(5);
+        original.left = new TreeNode(2);
+        original.right = new TreeNode(5);
 
-        root.left.left = new TreeNode(3);
-        root.left.right = new TreeNode(4);
+        original.left.left = new TreeNode(3);
+        original.left.right = new TreeNode(4);
 
-        root.right.right = new TreeNode(6);
+        original.right.right = new TreeNode(6);
+
+
+        // Create separate copies for both approaches
+
+        TreeNode recursiveRoot = TreeNode.copyTree(original);
+
+        TreeNode stackRoot = TreeNode.copyTree(original);
 
 
         // Print original tree
@@ -124,26 +220,45 @@ public class FlattenBinaryTreeToLinkedList {
 
         System.out.print("Preorder: ");
 
-        TreeNode.printPreorder(root);
+        TreeNode.printPreorder(original);
 
         System.out.println("\n");
 
 
-        // Flatten binary tree
+        // Approach 1: Recursion
 
-        flattenRecursiveReversePreorder(root);
-
-
-        // Print flattened linked list
+        flattenRecursiveReversePreorder(recursiveRoot);
 
         System.out.println("APPROACH 1: RECURSION (REVERSE PREORDER)");
 
-        TreeNode.printFlattenedList(root);
-
+        TreeNode.printFlattenedList(recursiveRoot);
 
         System.out.println("Time Complexity: O(N)");
 
-        System.out.println("Space Complexity: O(H)");
+        System.out.println("Space Complexity: O(H)\n");
+
+
+        // Approach 2: Iteration using Stack
+
+        flattenStack(stackRoot);
+
+        System.out.println("APPROACH 2: ITERATION (STACK)");
+
+        TreeNode.printFlattenedList(stackRoot);
+
+        System.out.println("Time Complexity: O(N)");
+
+        System.out.println("Space Complexity: O(N)\n");
+
+
+        // Verify both approaches
+
+        System.out.println("VERIFICATION");
+
+        System.out.println(
+            "Both approaches produce same result: " +
+            TreeNode.areEqual(recursiveRoot, stackRoot)
+        );
 
     }
 
