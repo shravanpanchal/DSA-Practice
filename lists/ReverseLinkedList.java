@@ -1,3 +1,4 @@
+
 /*
  * REVERSE LINKED LIST
  *
@@ -15,54 +16,31 @@
  * APPROACH:
  *
  * 1. Iterative Two-Pointer Reversal
- *    Time: O(n)
+ *    Time: O(N)
  *    Space: O(1)
  */
 
 package lists;
 
 
-class ListNode {
-
-    ListNode next;
-    int value;
-
-    ListNode(int value) {
-
-        this.value = value;
-    }
-    public static void printList(ListNode node) {
-        while (node != null) {
-            System.out.print(node.value + " -> ");
-            node = node.next;
-        }
-        System.out.println("null");
-    }
-}
-
-
 public class ReverseLinkedList {
 
 
-    // ============================================================
-    // APPROACH: ITERATIVE TWO-POINTER REVERSAL
-    //
-    // 1. Initialize prev pointer to null.
-    //
-    // 2. Initialize curr pointer to head.
-    //
-    // 3. Save curr.next in next before breaking the link.
-    //
-    // 4. Point curr.next to prev to reverse the link.
-    //
-    // 5. Advance prev to curr and curr to next.
-    //
-    // 6. Repeat until curr becomes null, then return prev.
-    //
-    // Time: O(n)
-    // Space: O(1)
-    // ============================================================
-
+    /*
+     * APPROACH: ITERATIVE TWO-POINTER REVERSAL
+     *
+     * Steps:
+     * 1. Initialize prev to null.
+     * 2. Initialize curr to head.
+     * 3. Save curr.next in next.
+     * 4. Reverse curr.next to point to prev.
+     * 5. Advance prev and curr.
+     * 6. Repeat until curr becomes null.
+     * 7. Return prev.
+     *
+     * Time: O(N)
+     * Space: O(1)
+     */
 
     public static ListNode reverseList(ListNode head) {
 
@@ -71,7 +49,7 @@ public class ReverseLinkedList {
 
         while (curr != null) {
 
-            // Save next node before overwriting link
+            // Save next node
 
             ListNode next = curr.next;
 
@@ -81,48 +59,36 @@ public class ReverseLinkedList {
             curr.next = prev;
 
 
-            // Advance prev and curr pointers
+            // Advance pointers
 
             prev = curr;
             curr = next;
         }
 
 
-        // prev is the new head of the reversed list
+        // Return new head
 
         return prev;
     }
 
 
-
-    // ============================================================
-    // MAIN METHOD
-    //
-    // Create a linked list and test iterative reversal.
-    // ============================================================
-
+    /*
+     * MAIN METHOD
+     */
 
     public static void main(String[] args) {
 
         // Create linked list
 
-        ListNode head = new ListNode(1);
+        ListNode head = ListNode.createList(1, 2, 3, 4);
 
-        head.next = new ListNode(2);
 
-        head.next.next = new ListNode(3);
+        // Print original list
 
-        head.next.next.next = new ListNode(4);
+        System.out.println("ORIGINAL LINKED LIST");
 
-        // Print linked list
+        ListNode.printList(head);
 
-        System.out.println("LINKED LIST");
-        
-        ListNode curr = head;
-        
-        ListNode.printList(curr);
-        
-        System.out.println("null");
 
         // Reverse linked list
 
@@ -135,15 +101,25 @@ public class ReverseLinkedList {
 
         ListNode.printList(head);
 
-        System.out.println("null");
+
+        // Test helper methods
+
+        System.out.println("\nHELPER METHODS");
+
+        System.out.println("Length: " + ListNode.getLength(head));
+
+        System.out.println("Search 3: " + ListNode.search(head, 3));
+
+        System.out.println("Middle Node: " + ListNode.getMiddle(head).value);
 
 
         // Complexity
 
-        System.out.println();
+        System.out.println("\nCOMPLEXITY");
 
-        System.out.println("Time Complexity: O(n)");
-
+        System.out.println("Time Complexity: O(N)");
         System.out.println("Space Complexity: O(1)");
+
     }
+
 }
