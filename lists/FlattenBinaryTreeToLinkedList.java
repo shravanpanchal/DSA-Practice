@@ -70,8 +70,7 @@ public class FlattenBinaryTreeToLinkedList {
     }
 
 
-    private static void flatten(
-        TreeNode root, TreeNode[] prev) {
+    private static void flatten(TreeNode root, TreeNode[] prev) {
 
         if (root == null) {
             return;
