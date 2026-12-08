@@ -18,7 +18,6 @@ package stack;
 
 import java.util.Stack;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.TreeMap;
 
 public class MaxStack {
@@ -248,8 +247,6 @@ public class MaxStack {
         }
     }
 
-
-    
 
     // ============================================================
     // MAIN METHOD
