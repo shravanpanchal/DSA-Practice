@@ -1,3 +1,4 @@
+
 /*
  * GENERATE VALID PARENTHESES
  *
@@ -17,6 +18,7 @@
 package backtracking;
 
 import java.util.ArrayList;
+import java.util.Stack;
 
 public class GenerateValidParenthesis {
 
@@ -28,8 +30,8 @@ public class GenerateValidParenthesis {
     // 3. Add ')' if closing count < opening count.
     // 4. When string length becomes 2 * n, add it to the result.
     //
-    // Time Complexity:  O(n * 4^n / sqrt(n))
-    // Space Complexity: O(n) - Excluding output
+    // Time Complexity:  O(n * Cn)
+    // Space Complexity: O(n^2) - Excluding output
     // ============================================================
 
     public static ArrayList<String> generateParenthesis(int n) {
@@ -60,31 +62,127 @@ public class GenerateValidParenthesis {
             return;
         }
 
-
         // OPTION 1: ADD OPENING PARENTHESIS
 
         if (oCount < n) {
-            String current1 = current.concat("(");
-            backpropogate(n, oCount + 1, cCount, current1, ans);
+            backpropogate(n, oCount + 1, cCount, current + "(", ans);
         }
-
 
         // OPTION 2: ADD CLOSING PARENTHESIS
 
         if (cCount < oCount) {
-            String current2 = current.concat(")");
-            backpropogate(n, oCount, cCount + 1, current2, ans);
+            backpropogate(n, oCount, cCount + 1, current + ")", ans);
         }
 
     }
 
 
+    // ============================================================
+    // APPROACH 2 : ITERATIVE USING STACK (DFS)
+    //
+    // 1. Use a stack to store intermediate states.
+    // 2. Each state stores current string and two counters.
+    // 3. Pop a state and check the base condition.
+    // 4. Add the combination if string length == 2 * n.
+    // 5. Push '(' if opening count < n.
+    // 6. Push ')' if closing count < opening count.
+    //
+    // Time Complexity:  O(n * Cn)
+    // Space Complexity: O(n * Cn)
+    // ============================================================
+
+    // STATE CLASS
+
+    static class State {
+
+        String current;
+        int oCount;
+        int cCount;
+
+        State(int oCount, int cCount, String current) {
+            this.current = current;
+            this.oCount = oCount;
+            this.cCount = cCount;
+        }
+    }
+
+
+    public static ArrayList<String> generateParenthesisIterative(int n) {
+
+        ArrayList<String> ans = new ArrayList<>();
+
+        Stack<State> stack = new Stack<>();
+
+        // Initialize stack with the initial state (0, 0, "")
+
+        stack.push(new State(0, 0, ""));
+
+        // Process states until the stack becomes empty
+
+        while (!stack.isEmpty()) {
+
+            // Pop the most recent state
+
+            State state = stack.pop();
+
+            int oCount = state.oCount;
+            int cCount = state.cCount;
+            String current = state.current;
+
+            // BASE CASE
+
+            if (current.length() == 2 * n) {
+                ans.add(current);
+                continue;
+            }
+
+            // OPTION 1: ADD OPENING PARENTHESIS
+
+            if (oCount < n) {
+                stack.push(new State(oCount + 1, cCount, current + "("));
+            }
+
+            // OPTION 2: ADD CLOSING PARENTHESIS
+
+            if (cCount < oCount) {
+                stack.push(new State(oCount, cCount + 1, current + ")"));
+            }
+
+        }
+
+        return ans;
+    }
+
+
+    // ============================================================
     // MAIN METHOD
+    // ============================================================
 
     public static void main(String[] args) {
 
-        // Test Case
+        int[] testCases = {0, 1, 2, 3, 4};
 
-        System.out.print(generateParenthesis(5));
+        for (int n : testCases) {
+
+            ArrayList<String> recursive = generateParenthesis(n);
+
+            ArrayList<String> iterative = generateParenthesisIterative(n);
+
+            System.out.println("n = " + n);
+
+            System.out.println("Recursive Output: " + recursive);
+            System.out.println("Stack Output:     " + iterative);
+
+            System.out.println("Recursive Count: " + recursive.size());
+            System.out.println("Stack Count:     " + iterative.size());
+
+            System.out.println("Results Match: " +
+                    (recursive.size() == iterative.size()
+                    && recursive.containsAll(iterative)
+                    && iterative.containsAll(recursive)));
+
+            System.out.println("--------------------------------");
+        }
     }
+
 }
