@@ -161,11 +161,122 @@ public class LargestRectangleInHistogram {
 
         return maxArea;
     }
+    
+
+    // ============================================================
+    // APPROACH 3 : USING NSL AND NSR
+    //
+    // 1. Find Next Smaller Left (NSL) for every bar.
+    // 2. Find Next Smaller Right (NSR) for every bar.
+    // 3. If no smaller element exists on left, use -1.
+    // 4. If no smaller element exists on right, use n.
+    // 5. Calculate width using:
+    //       width = NSR[i] - NSL[i] - 1
+    // 6. Calculate area using:
+    //       area = width * height[i]
+    // 7. Update maximum area.
+    //
+    // Time Complexity:  O(n)
+    // Space Complexity: O(n)
+    // ============================================================
+
+    public static int largestRectangleNSLNSR(int[] height) {
+
+        int n = height.length;
+
+        if (n == 0) {
+            return 0;
+        }
+
+        int[] nsl = new int[n];
+        int[] nsr = new int[n];
+
+        Stack<Integer> st = new Stack<>();
+
+        // FIND NEXT SMALLER LEFT (NSL)
+
+        for (int i = 0; i < n; i++) {
+
+            while (!st.isEmpty() &&
+                    height[i] <= height[st.peek()]) {
+                st.pop();
+            }
+
+            nsl[i] = st.isEmpty() ? -1 : st.peek();
+
+            st.push(i);
+        }
+
+        // CLEAR STACK BEFORE FINDING NSR
+
+        st.clear();
+
+        // FIND NEXT SMALLER RIGHT (NSR)
+
+        for (int i = n - 1; i >= 0; i--) {
+
+            while (!st.isEmpty() &&
+                    height[i] <= height[st.peek()]) {
+                st.pop();
+            }
+
+            nsr[i] = st.isEmpty() ? n : st.peek();
+
+            st.push(i);
+        }
+
+        // CALCULATE MAXIMUM RECTANGLE AREA
+
+        int maxArea = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            int width = nsr[i] - nsl[i] - 1;
+
+            int area = width * height[i];
+
+            maxArea = Math.max(maxArea, area);
+        }
+
+        return maxArea;
+    }
+
+
 
     // MAIN METHOD
 
     public static void main(String[] args) {
 
+    	
+        System.out.println("\nTIME AND SPACE COMPLEXITY");
+
+        System.out.println("------------------------------------");
+
+        System.out.println("1. BRUTE FORCE");
+
+        System.out.println("   Time Complexity:  O(n^2)");
+
+        System.out.println("   Space Complexity: O(1)");
+
+        System.out.println();
+
+        System.out.println("2. MONOTONIC STACK");
+
+        System.out.println("   Time Complexity:  O(n)");
+
+        System.out.println("   Space Complexity: O(n)");
+
+        System.out.println();
+
+        System.out.println("3. NSL + NSR");
+
+        System.out.println("   Time Complexity:  O(n)");
+
+        System.out.println("   Space Complexity: O(n)");
+
+        System.out.println("------------------------------------");
+        
+        
         int[][] testCases = {
                 {},
                 {2},
@@ -183,17 +294,23 @@ public class LargestRectangleInHistogram {
 
             int optimal = largestRectangleOptimal(height);
 
-            System.out.println("Input: " +
+            int nslNsr = largestRectangleNSLNSR(height);
+
+            System.out.println("\nInput: " +
                     java.util.Arrays.toString(height));
 
             System.out.println("Brute Force: " + bruteForce);
 
-            System.out.println("Optimal:     " + optimal);
+            System.out.println("Optimal Stack: " + optimal);
+
+            System.out.println("NSL + NSR: " + nslNsr);
 
             System.out.println("Results Match: " +
-                    (bruteForce == optimal));
+                    (bruteForce == optimal && optimal == nslNsr));
 
             System.out.println("------------------------------------");
         }
+
+
     }
 }
