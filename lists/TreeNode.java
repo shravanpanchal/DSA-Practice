@@ -3,7 +3,7 @@ package lists;
 
 public class TreeNode {
 
-    int val;
+    public int val;
 
     public TreeNode left = null;
     public TreeNode right = null;
