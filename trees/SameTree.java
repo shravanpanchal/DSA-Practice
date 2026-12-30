@@ -9,6 +9,12 @@
  * they are the same or not. Two binary trees are considered the same if they are
  * structurally identical, and the nodes have the same value.
  *
+ * APPROACH:
+ *  - Recursive (isSameRecursive):
+ *     1. If both nodes are null, return true.
+ *     2. If only one node is null or their values differ, return false.
+ *     3. Recursively verify that both right subtrees and left subtrees match.
+ *
  *  - Iterative (isSameIterative):
  *     1. Push `root1` and `root2` onto two parallel stacks.
  *     2. Pop a node from each stack: skip with `continue` if both are null,
@@ -28,6 +34,21 @@ import lists.TreeNode;
 import java.util.Stack;
 
 public class SameTree {
+
+	public static boolean isSameRecursive(TreeNode root1, TreeNode root2) {
+
+		if (root1 == null && root2 == null) {
+			return true;
+		}
+		if (root1 == null || root2 == null) {
+			return false;
+		}
+		if (root1.val != root2.val) {
+			return false;
+		}
+
+		return isSameRecursive(root1.right, root2.right) && isSameRecursive(root1.left, root2.left);
+	}
 
 	public static boolean isSameIterative(TreeNode root1, TreeNode root2) {
 
@@ -89,15 +110,22 @@ public class SameTree {
 		diffVal2.right = new TreeNode(2);
 
 		System.out.println("==========================================================");
-		System.out.println("                  SAME TREE (ITERATIVE)                   ");
+		System.out.println("                        SAME TREE                         ");
 		System.out.println("==========================================================");
+		System.out.println("[Recursive]");
+		System.out.println("  Identical Trees   : " + isSameRecursive(sameA1, sameA2));
+		System.out.println("  Different Shape   : " + isSameRecursive(diffShape1, diffShape2));
+		System.out.println("  Different Values  : " + isSameRecursive(diffVal1, diffVal2));
+		System.out.println("  Both Null         : " + isSameRecursive(null, null));
+		System.out.println("----------------------------------------------------------");
+		System.out.println("[Iterative Two-Stack]");
 		System.out.println("  Identical Trees   : " + isSameIterative(sameA1, sameA2));
 		System.out.println("  Different Shape   : " + isSameIterative(diffShape1, diffShape2));
 		System.out.println("  Different Values  : " + isSameIterative(diffVal1, diffVal2));
 		System.out.println("  Both Null         : " + isSameIterative(null, null));
 		System.out.println("==========================================================");
-		System.out.println("Time Complexity  : O(n) (n = number of nodes in smaller tree)");
-		System.out.println("Space Complexity : O(h) explicit stack (O(n) worst case)");
+		System.out.println("Time Complexity  : O(n) for both (n = nodes in smaller tree)");
+		System.out.println("Space Complexity : O(h) recursive call stack | O(h) iterative stacks");
 		System.out.println("==========================================================");
 	}
 }
