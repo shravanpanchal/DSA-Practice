@@ -1,5 +1,5 @@
 /******************************************************************************
- * SYMMETRIC TREE (ITERATIVE)
+ * SYMMETRIC TREE
  *
  * LeetCode: 101
  * Problem: Symmetric Tree
@@ -9,6 +9,13 @@
  * (i.e., symmetric around its center).
  *
  * APPROACH:
+ *  - Recursive (isSymmetricRecursive):
+ *     1. If `root` is null, return true.
+ *     2. Delegate to `isSymmetric(root.right, root.left)` to compare mirror
+ *        subtrees: if both nodes are null return true; if only one is null or
+ *        values differ return false; otherwise check `(root1.right, root2.left)`
+ *        and `(root1.left, root2.right)`.
+ *
  *  - Iterative (isSymmetricIterative):
  *     1. If `root` is null, return true.
  *     2. Push `root.right` onto `stack1` and `root.left` onto `stack2`.
@@ -17,8 +24,10 @@
  *     4. Push `node1.right`, `node1.left` onto `stack1` and `node2.left`,
  *        `node2.right` onto `stack2` (including nulls) to preserve mirror order.
  *
- * Time: O(n) where n is the number of nodes in the tree
- * Space: O(h) explicit stack space where h is tree height (O(n) worst case)
+ * Time: O(n) for both approaches where n is the number of nodes in the tree
+ * Space:
+ *  - Recursive: O(h) call-stack space where h is tree height (O(n) skewed, O(log n) balanced)
+ *  - Iterative: O(h) explicit stack space (O(n) worst case for a skewed tree)
  ******************************************************************************/
 
 package trees;
@@ -28,6 +37,29 @@ import java.util.Stack;
 import lists.TreeNode;
 
 public class SymmetricTree {
+
+	public static boolean isSymmetricRecursive(TreeNode root) {
+		if (root == null) {
+			return true;
+		}
+
+		return isSymmetric(root.right, root.left);
+	}
+
+	private static boolean isSymmetric(TreeNode root1, TreeNode root2) {
+
+		if (root1 == null && root2 == null) {
+			return true;
+		}
+		if (root1 == null || root2 == null) {
+			return false;
+		}
+		if (root1.val != root2.val) {
+			return false;
+		}
+
+		return isSymmetric(root1.right, root2.left) && isSymmetric(root1.left, root2.right);
+	}
 
 	public static boolean isSymmetricIterative(TreeNode root) {
 		if (root == null) {
@@ -87,15 +119,22 @@ public class SymmetricTree {
 		singleChildRoot.left = new TreeNode(2);
 
 		System.out.println("==========================================================");
-		System.out.println("               SYMMETRIC TREE (ITERATIVE)                 ");
+		System.out.println("                      SYMMETRIC TREE                      ");
 		System.out.println("==========================================================");
+		System.out.println("[Recursive]");
+		System.out.println("  Symmetric Tree    : " + isSymmetricRecursive(symRoot));
+		System.out.println("  Asymmetric Values : " + isSymmetricRecursive(asymValRoot));
+		System.out.println("  Single Child Only : " + isSymmetricRecursive(singleChildRoot));
+		System.out.println("  Null Tree         : " + isSymmetricRecursive(null));
+		System.out.println("----------------------------------------------------------");
+		System.out.println("[Iterative Two-Stack]");
 		System.out.println("  Symmetric Tree    : " + isSymmetricIterative(symRoot));
 		System.out.println("  Asymmetric Values : " + isSymmetricIterative(asymValRoot));
 		System.out.println("  Single Child Only : " + isSymmetricIterative(singleChildRoot));
 		System.out.println("  Null Tree         : " + isSymmetricIterative(null));
 		System.out.println("==========================================================");
-		System.out.println("Time Complexity  : O(n) (n = number of nodes)");
-		System.out.println("Space Complexity : O(h) explicit stack (O(n) worst case)");
+		System.out.println("Time Complexity  : O(n) for both (n = number of nodes)");
+		System.out.println("Space Complexity : O(h) recursive call stack | O(h) iterative stacks");
 		System.out.println("==========================================================");
 	}
 }
